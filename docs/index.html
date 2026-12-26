@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do visitors stop before they buy?</title>
+<meta name="description" content="Conversion analysis of an online store: visit funnel by device and product interest. Synthetic data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="notice"><strong>Synthetic data.</strong> The numbers show the method, not a real company.</p>
+    <h1>Where do visitors stop before they buy?</h1>
+    <p class="lead">Two questions about the visits to an online store, and what to try for each one.</p>
+    <p class="note" id="period"></p>
+  </header>
+
+  <p class="part"><strong>Part 1.</strong> The path to the order</p>
+  <section aria-labelledby="h-funnel">
+    <h2 id="h-funnel"></h2>
+    <p id="funnel-text"></p>
+    <h3>Share of visits that go on to the next step</h3>
+    <div class="legend" aria-hidden="true"><span class="k phone">Phone</span><span class="k desktop">Desktop</span></div>
+    <div class="chart" id="c-funnel"></div>
+    <div class="scroll" id="t-funnel"></div>
+    <p class="note" id="funnel-limits"></p>
+    <p id="funnel-action"></p>
+  </section>
+
+  <p class="part"><strong>Part 2.</strong> Interest in each product</p>
+  <section aria-labelledby="h-products">
+    <h2 id="h-products">Which products get views but few carts?</h2>
+    <p id="products-text"></p>
+    <h3>Views and how often a view ends in the cart, one dot for each product</h3>
+    <div class="chart" id="c-products"></div>
+    <p class="note">Views and carts come from web analytics, orders from the warehouse. The two are not linked visit by visit,
+      so compare products with each other and do not read the numbers as an exact conversion rate.</p>
+    <p id="products-action"></p>
+    <details><summary>Show as table</summary><div class="scroll" id="t-products"></div></details>
+  </section>
+
+  <footer>
+    <p>Visits, views and carts come from web analytics. Orders come from the warehouse.</p>
+    <p><a href="https://github.com/Mohamed171999/ecommerce-cro-analysis">Code, data and method</a> |
+      <a href="https://mohamed171999.github.io/ecommerce-etl-data-warehouse/">How the data was collected and checked</a></p>
+  </footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
