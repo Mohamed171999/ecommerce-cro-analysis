@@ -6,6 +6,8 @@ An online store pays for visits, and most of them end without an order. This pro
 
 **[Open the report](https://mohamed171999.github.io/ecommerce-cro-analysis/)**
 
+[![Share of visits that go on to the next step, phone and desktop](docs/funnel.png)](https://mohamed171999.github.io/ecommerce-cro-analysis/)
+
 ## The questions and the answers
 
 | Part | Question | Answer for this store |
@@ -17,6 +19,8 @@ An online store pays for visits, and most of them end without an order. This pro
 **What to do next:** put the detailed address back in the short checkout, keep the other fields out, and test again. Judge it by the orders that are kept.
 
 ## How to read the test
+
+[![Orders kept and returned per 100 visitors, old and new checkout](docs/checkout-test.png)](https://mohamed171999.github.io/ecommerce-cro-analysis/)
 
 | | Old page | New page | Difference | 95% range | p-value |
 |---|---|---|---|---|---|
