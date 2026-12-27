@@ -434,5 +434,67 @@ const REPORT = {
    "typical_percent": 12.7,
    "is_weak": 0
   }
- ]
+ ],
+ "checkout_test": [
+  {
+   "variant": "A",
+   "visitors": 1669,
+   "first_day": "2026-12-01",
+   "last_day": "2026-12-21",
+   "orders": 686,
+   "returned": 73,
+   "kept": 613,
+   "cod_orders": 281,
+   "cod_returned": 53,
+   "prepaid_orders": 405,
+   "prepaid_returned": 20,
+   "average_order": 416.7
+  },
+  {
+   "variant": "B",
+   "visitors": 1662,
+   "first_day": "2026-12-01",
+   "last_day": "2026-12-21",
+   "orders": 781,
+   "returned": 116,
+   "kept": 665,
+   "cod_orders": 339,
+   "cod_returned": 89,
+   "prepaid_orders": 442,
+   "prepaid_returned": 27,
+   "average_order": 411.3
+  }
+ ],
+ "test_differences": {
+  "orders": {
+   "difference": 5.89,
+   "low": 2.52,
+   "high": 9.26,
+   "p_value": 0.0006
+  },
+  "returned": {
+   "difference": 4.21,
+   "low": 0.81,
+   "high": 7.61,
+   "p_value": 0.0163
+  },
+  "cod_returned": {
+   "difference": 7.39,
+   "low": 0.85,
+   "high": 13.94,
+   "p_value": 0.0292
+  },
+  "prepaid_returned": {
+   "difference": 1.17,
+   "low": -1.9,
+   "high": 4.24,
+   "p_value": 0.4574
+  },
+  "kept": {
+   "difference": 3.28,
+   "low": -0.02,
+   "high": 6.58,
+   "p_value": 0.0514
+  }
+ }
 };

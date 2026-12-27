@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where do visitors stop before they buy?</title>
-<meta name="description" content="Conversion analysis of an online store: visit funnel by device and product interest. Synthetic data.">
+<meta name="description" content="Conversion analysis of an online store: visit funnel by device, product interest and a checkout A/B test. Synthetic data.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <header>
     <p class="notice"><strong>Synthetic data.</strong> The numbers show the method, not a real company.</p>
     <h1>Where do visitors stop before they buy?</h1>
-    <p class="lead">Two questions about the visits to an online store, and what to try for each one.</p>
+    <p class="lead">Two questions about the visits to an online store, and a test of the first fix.</p>
     <p class="note" id="period"></p>
   </header>
 
@@ -40,8 +40,24 @@
     <details><summary>Show as table</summary><div class="scroll" id="t-products"></div></details>
   </section>
 
+  <p class="part"><strong>Part 3.</strong> A test of the shorter phone checkout</p>
+  <section aria-labelledby="h-test">
+    <h2 id="h-test"></h2>
+    <p id="test-text"></p>
+    <h3>What happened to every 100 visitors who started the checkout</h3>
+    <div class="legend" aria-hidden="true"><span class="k kept">Orders kept</span><span class="k lost">Orders returned</span></div>
+    <div class="chart" id="c-test"></div>
+    <div class="scroll" id="t-test"></div>
+    <p class="note">Difference is new minus old, in points. The range is the 95% confidence interval: the differences that fit this data.
+      If it includes zero, the test has not shown a difference.</p>
+    <p id="test-reason"></p>
+    <p><strong>Decision:</strong> do not move everyone to the new page yet. Put the detailed address back, keep the other
+      fields out, and test again. This time judge the page by the orders that are kept, not by all orders.</p>
+    <p class="note" id="test-limits"></p>
+  </section>
+
   <footer>
-    <p>Visits, views and carts come from web analytics. Orders come from the warehouse.</p>
+    <p>Visits, views and carts come from web analytics. Orders come from the warehouse. The visitors in the test are simulated separately.</p>
     <p><a href="https://github.com/Mohamed171999/ecommerce-cro-analysis">Code, data and method</a> |
       <a href="https://mohamed171999.github.io/ecommerce-etl-data-warehouse/">How the data was collected and checked</a></p>
   </footer>

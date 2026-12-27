@@ -4,11 +4,11 @@ import csv
 import json
 import sys
 from pathlib import Path
-from statistics import median
+from statistics import NormalDist, median
 
 HERE = Path(__file__).parent.parent
 sys.path.insert(0, str(HERE))
-from build_report import load, read_report  # noqa: E402
+from build_report import compare, load, read_report  # noqa: E402
 
 STEPS = ["visits", "viewed", "added", "checkout", "purchased"]
 
@@ -42,6 +42,37 @@ def test_products_match_the_data():
         assert (product["views"], product["added"], product["orders"]) == (views, added, orders)
         assert bool(product["is_weak"]) == (views > typical_views and added / views < typical_rate / 2)
         assert product["typical_percent"] == round(100 * typical_rate, 1)
+
+
+def test_checkout_test_matches_the_data():
+    report = read_report(load())
+    assert [found["variant"] for found in report["checkout_test"]] == ["A", "B"]
+    for found in report["checkout_test"]:
+        group = [row for row in rows("checkout_test") if row["variant"] == found["variant"]]
+        bought = [row for row in group if row["ordered"] == "1"]
+        back = [row for row in bought if row["returned"] == "1"]
+        assert (found["visitors"], found["orders"], found["returned"]) == (len(group), len(bought), len(back))
+        assert found["kept"] == len(bought) - len(back)
+        for name, method in (("cod", "COD"), ("prepaid", "PREPAID")):
+            assert found[f"{name}_orders"] == sum(row["payment_method"] == method for row in bought)
+            assert found[f"{name}_returned"] == sum(row["payment_method"] == method for row in back)
+
+
+def test_checkout_test_data_is_sound():
+    visitors = rows("checkout_test")
+    assert len({row["visitor_id"] for row in visitors}) == len(visitors)
+    assert len({row["date"] for row in visitors}) == 21
+    # Half and half: a very uneven split means that the visitors were not sent at random.
+    in_a = sum(row["variant"] == "A" for row in visitors)
+    assert abs(in_a - len(visitors) / 2) < 3 * (len(visitors) / 4) ** 0.5
+
+
+def test_compare_on_a_known_example():
+    # 100 of 1,000 against 130 of 1,000, worked out by hand: z = 0.03 / 0.014263 = 2.103.
+    found = compare(100, 1000, 130, 1000)
+    assert (found["difference"], found["low"], found["high"]) == (3.0, 0.21, 5.79)
+    assert abs(found["p_value"] - 2 * (1 - NormalDist().cdf(2.1034))) < 0.0002
+    assert compare(100, 1000, 100, 1000)["p_value"] == 1
 
 
 def test_a_day_with_a_missing_step_does_not_change_the_rates():

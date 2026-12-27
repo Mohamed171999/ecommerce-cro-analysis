@@ -19,7 +19,7 @@ const column = (x, y, w, h, fill, tip, extra = "") => {
   return `<path d="M${x},${y + h}V${y + r}q0,${-r} ${r},${-r}H${x + w - r}q${r},0 ${r},${r}V${y + h}Z" fill="${fill}" tabindex="0" data-tip="${tip}" ${extra}/>`;
 };
 
-const { funnel, products } = REPORT;
+const { funnel, products, checkout_test: [oldPage, newPage], test_differences: change } = REPORT;
 $("period").textContent = `Data from ${day(REPORT.first_day)} to ${day(REPORT.last_day, { day: "numeric", month: "short", year: "numeric" })}.`;
 
 // Where visitors stop before they buy
@@ -96,6 +96,49 @@ $("period").textContent = `Data from ${day(REPORT.first_day)} to ${day(REPORT.la
   $("c-products").innerHTML = svg(W, H, "Product views and share of views that end in the cart. The table below has the numbers.", body);
   table("t-products", ["Product", "Views", "Added to cart", "Added, %", "Orders"], products.map((p) =>
     [p.name + (p.is_weak ? " (check this one)" : ""), whole(p.views), whole(p.added), percent(p.cart_percent), whole(p.orders)]));
+}
+
+// The test: the old phone checkout against a shorter one
+{
+  const per100 = (page, key) => (100 * page[key]) / page.visitors;
+  const points = (n) => `${n > 0.05 ? "+" : ""}${n.toFixed(1).replace("-0.0", "0.0").replace("-", "−")}`;
+  const range = (d) => `${points(d.low)} to ${points(d.high)}`;
+  const chance = (p) => (p < 0.001 ? "below 0.001" : p.toFixed(3));
+
+  $("h-test").textContent = `The shorter checkout brought ${Math.round(change.orders.difference)} more orders per 100 visitors, ` +
+    `but only ${Math.round(change.kept.difference)} more were kept`;
+  $("test-text").textContent = `From ${day(oldPage.first_day)} to ${day(oldPage.last_day)}, each phone visitor who started the checkout was sent at random to ` +
+    `the old page with six fields (${whole(oldPage.visitors)} visitors) or a new one with three fields and no detailed address (${whole(newPage.visitors)}). ` +
+    `The rise in orders is clear. The rise in orders that were kept is not: it can be anything from about zero to ${change.kept.high.toFixed(1)}.`;
+  const codRate = (page) => percent((100 * page.cod_returned) / page.cod_orders);
+  $("test-reason").innerHTML = `<strong>Where the gain was lost:</strong> on the new page ${codRate(newPage)} of cash on delivery orders came back, ` +
+    `against ${codRate(oldPage)} on the old one. Prepaid orders changed much less. A likely reason is the missing address, ` +
+    `because the courier cannot find the customer, but this test cannot prove it.`;
+  $("test-limits").textContent = "Returns are the ones known on 26 December, so some of the last orders may still come back. " +
+    "The test length was planned for a rise in orders. A test of kept orders needs more visitors, because the rise is smaller.";
+
+  const W = 880, row = 56, left = 200, h = 28, scale = (W - left - 170) / 50;
+  const body = [[oldPage, "Old page, six fields"], [newPage, "New page, three fields"]].map(([page, name], i) => {
+    const y = i * row + 8, kept = per100(page, "kept") * scale, back = per100(page, "returned") * scale;
+    return `<text class="strong" x="0" y="${y + 19}">${name}</text>
+      <rect x="${left}" y="${y}" width="${kept}" height="${h}" fill="var(--kept)" tabindex="0"
+        data-tip="${name}\n${whole(page.kept)} orders kept (${per100(page, "kept").toFixed(1)} per 100 visitors)"/>
+      <path d="M${left + kept + 2},${y}h${back - 6}q4,0 4,4v${h - 8}q0,4 -4,4h${6 - back}Z" fill="var(--lost)" tabindex="0"
+        data-tip="${name}\n${whole(page.returned)} orders returned (${per100(page, "returned").toFixed(1)} per 100 visitors)"/>
+      <text class="strong" x="${left + kept + back + 10}" y="${y + 19}">${Math.round(per100(page, "kept"))} kept, ${Math.round(per100(page, "returned"))} returned</text>`;
+  }).join("");
+  $("c-test").innerHTML = svg(W, 2 * row, "Orders kept and returned per 100 visitors, old and new page. The table below has the numbers.", body);
+
+  const line = (name, part, total, d) =>
+    [name, percent((100 * oldPage[part]) / oldPage[total]), percent((100 * newPage[part]) / newPage[total]), points(d.difference), range(d), chance(d.p_value)];
+  table("t-test", ["Measure", "Old page", "New page", "Difference", "Range", "p-value"], [
+    line("Visitors who ordered", "orders", "visitors", change.orders),
+    line("Orders returned", "returned", "orders", change.returned),
+    line("Cash on delivery orders returned", "cod_returned", "cod_orders", change.cod_returned),
+    line("Prepaid orders returned", "prepaid_returned", "prepaid_orders", change.prepaid_returned),
+    line("Visitors with an order that was kept", "kept", "visitors", change.kept),
+    ["Average order", money(oldPage.average_order), money(newPage.average_order), "", "", ""],
+  ]);
 }
 
 // One tooltip for every mark, by mouse or keyboard
